@@ -317,6 +317,18 @@
     /* COLLAPSIBLE + BYLINE */
     .byline { margin-top: 20px; font-size: 15px; color: var(--text-faint); }
     .byline a { color: var(--accent); }
+    /* SATURATION CURVE */
+    .sat { margin: 4px 0 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 8px 4px; }
+    .sat svg { width: 100%; height: auto; display: block; }
+    .sat .axis { stroke: var(--text-faint); stroke-width: 1; }
+    .sat .ax, .sat .note { font-family: var(--sans); font-size: 12px; fill: var(--text-faint); }
+    .sat .zone { fill: var(--line); opacity: .45; }
+    .sat .curve { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+    .sat .tan { stroke: var(--text-soft); stroke-width: 1; stroke-dasharray: 4 4; }
+    .sat .drop { stroke: var(--accent); stroke-width: 1; stroke-dasharray: 3 4; }
+    .sat .pt { fill: var(--accent); }
+    .sat .lbl { font-family: var(--mono); font-size: 12px; fill: var(--accent); letter-spacing: .04em; }
+    @media (max-width: 640px) { .sat .note { display: none; } .sat .ax, .sat .lbl { font-size: 20px; } }
   </style>
 </head>
 <body>
@@ -389,7 +401,7 @@
               <div><span class="ex-tag">Example</span><h3>Two systems, two answers</h3></div>
               
             </div>
-            <dl class="car"><dt>Problem</dt><dd>I was the first marketing data analyst. There was an inherited backlog that grew to about 110 tickets, and two systems that showed different revenue.</dd><dt>What I did</dt><dd>I interviewed each team, compared the systems, and set up one request process: every request needs a business question and a decision behind it.</dd><dt>Result</dt><dd><strong>One agreed definition of revenue</strong>, and a roadmap of tests built from the teams' questions, agreed with the CMO.</dd><dt>What changed</dt><dd>Work was prioritised by business impact, not by who asked first.</dd></dl>
+            <dl class="car"><dt>Problem</dt><dd>I was the first marketing data analyst. There was an inherited backlog of 100+ tickets, and two systems that showed different revenue.</dd><dt>What I did</dt><dd>I interviewed each team, compared the systems, and set up one request process: every request needs a business question and a decision behind it.</dd><dt>Result</dt><dd><strong>One agreed definition of revenue</strong>, and a roadmap of tests built from the teams' questions, agreed with the CMO.</dd><dt>What changed</dt><dd>Work was prioritised by business impact, not by who asked first.</dd></dl>
           </article>
         </div>
       </div>
@@ -425,9 +437,9 @@
           <article class="ex">
             <div class="ex-top">
               <div><span class="ex-tag">Example</span><h3>Customers in the wrong channel</h3></div>
-              <div class="ex-num">~25K<small>new customers a year in the wrong channel or none</small></div>
+              <div class="ex-num">1000s<small>of new customers a year in the wrong channel or none</small></div>
             </div>
-            <dl class="car"><dt>Problem</dt><dd>The channel rules had not been checked for years.</dd><dt>What I did</dt><dd>I audited 12 months of first purchases against the rules.</dd><dt>Result</dt><dd>About <strong>25K new customers a year</strong> were in the wrong channel or in no channel. One cause: the app did not keep campaign tags, so app traffic showed up as "direct".</dd><dt>What changed</dt><dd>A fix for the rules, and about 27 documented marketing tables that everyone uses.</dd></dl>
+            <dl class="car"><dt>Problem</dt><dd>The channel rules had not been checked for years.</dd><dt>What I did</dt><dd>I audited 12 months of first purchases against the rules.</dd><dt>Result</dt><dd><strong>Thousands of new customers a year</strong> were in the wrong channel or in no channel. One cause: the app did not keep campaign tags, so app traffic showed up as "direct".</dd><dt>What changed</dt><dd>A fix for the rules, and about 27 documented marketing tables that everyone uses.</dd></dl>
           </article>
         </div>
       </div>
@@ -527,17 +539,12 @@
               <div><span class="ex-tag">Example B</span><h3>The test I cancelled</h3></div>
               <div class="ex-num">26%<small>smallest drop the test could detect, vs ~20% expected</small></div>
             </div>
-            <dl class="car"><dt>Problem</dt><dd>We wanted to repeat the test in Italy.</dd><dt>What I did</dt><dd>I designed it with Google's matched_markets library, and checked it with my own placebo tests and Meta's GeoLift.</dd><dt>Result</dt><dd>The test regions had only about 6 new customers a day. The test could only detect drops <strong>above 26%</strong>, and we expected about 20%.</dd><dt>What changed</dt><dd>We cancelled the test, instead of losing customers for no answer.</dd></dl>
+            <dl class="car"><dt>Problem</dt><dd>We wanted to repeat the test in Italy.</dd><dt>What I did</dt><dd>I designed it with Google's matched_markets library, and checked it with my own placebo tests and Meta's GeoLift.</dd><dt>Result</dt><dd>The test regions had very few new customers a day. The test could only detect drops <strong>above 26%</strong>, and we expected about 20%.</dd><dt>What changed</dt><dd>We cancelled the test, instead of losing customers for no answer.</dd></dl>
           </article>
           <div class="ex-mini">
             <span class="ex-tag">Example C</span>
             <h3>Our model was right; the dashboard was not</h3>
             <p>A Meta Conversion Lift test (28 days, 10% holdout, DACH and Italy) matched our attribution model: factor <strong>1.03 in DACH and 1.00 in Italy</strong>, with wide ranges. We kept planning Meta with our model, and found that the dashboard's channel split, not the model, was undercounting.</p>
-          </div>
-          <div class="ex-mini">
-            <span class="ex-tag">Example D</span>
-            <h3>An MMM anchored on tests</h3>
-            <p>Our first MMM gave brand search an unrealistic return. I rebuilt it with Google Meridian, used the PMax test as a prior and organic demand as a control. Returns became realistic, and we got a saturation curve for PMax.</p>
           </div>
         </div>
       </div>
@@ -563,6 +570,24 @@
               <div class="rung"><span>Step 3</span><h4>Marginal CAC</h4><p>What will the next customer cost if we spend more? Needs the saturation curve.</p></div>
             </div>
             <p>The saturation curve works at channel level (MMM, checked with tests at different spend levels). A first, cheap signal: if spend went up a lot and CAC did not move, the curve may already be flattening.</p>
+            <figure class="sat" aria-label="Saturation curve: invest until the next customer costs as much as the payback limit">
+              <svg viewBox="0 0 560 270" role="img">
+                <line class="axis" x1="50" y1="225" x2="540" y2="225"/>
+                <line class="axis" x1="50" y1="225" x2="50" y2="20"/>
+                <text class="ax" x="540" y="248" text-anchor="end">Spend</text>
+                <text class="ax" x="58" y="30">New customers</text>
+                <path class="zone" d="M300 225 L300 20 L540 20 L540 225 Z"/>
+                <path class="curve" d="M50 225 C 150 95, 290 62, 530 46"/>
+                <line class="tan" x1="190" y1="104" x2="420" y2="44"/>
+                <line class="drop" x1="300" y1="72" x2="300" y2="225"/>
+                <circle class="pt" cx="300" cy="72" r="6"/>
+                <text class="lbl" x="300" y="246" text-anchor="middle">Invest up to here</text>
+                <text class="note" x="70" y="200">Each euro still brings</text>
+                <text class="note" x="70" y="216">customers below the limit</text>
+                <text class="note" x="318" y="200">The next customer costs</text>
+                <text class="note" x="318" y="216">more than the payback limit</text>
+              </svg>
+            </figure>
             <p class="rule-line">Invest until the next customer costs as much as the payback limit.</p>
           </div>
           <div class="tool">
@@ -587,9 +612,16 @@
           <article class="ex">
             <div class="ex-top">
               <div><span class="ex-tag">Example B</span><h3>A new growth goal, by customer type</h3></div>
-              <div class="ex-num">96.7%<small>of German GMV growth came from existing customers</small></div>
+              <div class="ex-num">96.7%<small>of revenue growth in Germany came from existing customers</small></div>
             </div>
             <dl class="car"><dt>Problem</dt><dd>The company only tracked new customers.</dd><dt>What I did</dt><dd>I built the growth model, with monthly active customers as the North Star and a KPI tree under it. It gave the first view of growth by customer type, with daily tables and a dashboard that replaced the monthly leadership decks.</dd><dt>Result</dt><dd><strong>96.7% of revenue growth in Germany</strong> came from existing customers.</dd><dt>What changed</dt><dd>The growth goal changed. New, retained and reactivated customers are now tracked every day against a channel forecast, with order value and purchase frequency as guardrails.</dd></dl>
+          </article>
+          <article class="ex">
+            <div class="ex-top">
+              <div><span class="ex-tag">Example C</span><h3>An MMM anchored on tests</h3></div>
+              <div class="ex-num">2027<small>paid marketing budget supported by the MMM</small></div>
+            </div>
+            <dl class="car"><dt>Problem</dt><dd>Our first MMM gave brand search an unrealistic return, so nobody could use it for budget decisions.</dd><dt>What I did</dt><dd>I rebuilt it in-house with Google Meridian (Bayesian). I used the PMax geo test as a prior and organic demand as a control.</dd><dt>Result</dt><dd>Returns became realistic, and we got a <strong>saturation curve for PMax</strong>: the point where the next customer starts to cost more.</dd><dt>What changed</dt><dd>The model is in production and supports the 2027 paid marketing budget.</dd></dl>
           </article>
         </div>
       </div>
