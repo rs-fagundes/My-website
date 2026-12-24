@@ -1,6 +1,6 @@
-# Rafael Fagundes
+# Rafael Fagundes (rsfagundes)
 
-> Senior Data Analyst, Marketing Measurement, based in Madrid. 15+ years in data and marketing analytics at Dell, Nestlé and eduki. I help leaders see where growth really comes from: incrementality tests, attribution, marketing mix modeling (MMM) and budget rules, with Python and SQL.
+> Also known as rsfagundes, the handle I use on LinkedIn, Medium, Credly and this site (rsfagundes.com). Senior Data Analyst, Marketing Measurement, based in Madrid. 15+ years in data and marketing analytics at Dell, Nestlé and eduki. I help leaders see where growth really comes from: incrementality tests, attribution, marketing mix modeling (MMM) and budget rules, with Python and SQL.
 
 ## Main pages
 
