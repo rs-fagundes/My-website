@@ -29,7 +29,7 @@
   <meta property="og:description"
     content="I help leaders see where growth really comes from. 15+ years in data at Dell, Nestlé and eduki: incrementality, attribution, MMM and CRM. Based in Madrid." />
   <meta property="og:image" content="https://www.rsfagundes.com/assets/img/og-image.jpg" />
-  <meta property="og:image:alt" content="Rafael Fagundes, Senior Data Analyst, Marketing Measurement: I measure what marketing really drives." />
+  <meta property="og:image:alt" content="Rafael Fagundes, Senior Data Analyst, Marketing Measurement: I help leaders see where growth really comes from." />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:locale" content="en_US" />
@@ -42,7 +42,7 @@
   <meta name="twitter:description"
     content="I help leaders see where growth really comes from. Incrementality, attribution, MMM and CRM at Dell, Nestlé and eduki. Based in Madrid." />
   <meta name="twitter:image" content="https://www.rsfagundes.com/assets/img/og-image.jpg" />
-  <meta name="twitter:image:alt" content="Rafael Fagundes, Senior Data Analyst, Marketing Measurement: I measure what marketing really drives." />
+  <meta name="twitter:image:alt" content="Rafael Fagundes, Senior Data Analyst, Marketing Measurement: I help leaders see where growth really comes from." />
 
   <!-- Theme color -->
   <meta name="theme-color" content="#F6F5F1" />
@@ -66,7 +66,8 @@
     "name": "Rafael Fagundes",
     "givenName": "Rafael",
     "familyName": "Fagundes",
-    "jobTitle": "Senior Marketing Analyst (Data & Growth Analytics)",
+    "jobTitle": "Senior Data Analyst, Marketing Measurement",
+    "subjectOf": { "@type": "Article", "name": "Marketing Measurement Playbook", "url": "https://www.rsfagundes.com/playbook.html" },
     "url": "https://www.rsfagundes.com/",
     "image": {
       "@type": "ImageObject",
@@ -80,7 +81,7 @@
       { "@type": "Language", "name": "English" },
       { "@type": "Language", "name": "Spanish" }
     ],
-    "knowsAbout": ["Growth Analytics", "Marketing Analytics", "Incrementality Testing", "Marketing Attribution", "Marketing Mix Modeling", "A/B Testing", "CRM", "Customer Data Platforms", "AdTech", "Python", "SQL", "BigQuery", "Looker Studio", "Power BI", "Tableau", "GA4"],
+    "knowsAbout": ["Growth Analytics", "Marketing Analytics", "Incrementality Testing", "Marketing Attribution", "Marketing Mix Modeling", "A/B Testing", "CRM", "Customer Data Platforms", "AdTech", "Python", "SQL", "BigQuery", "Looker Studio", "Power BI", "GA4"],
     "alumniOf": {
       "@type": "CollegeOrUniversity",
       "name": "Centro Universitário Senac"
@@ -295,6 +296,15 @@
     .more { display: inline-block; margin-top: 28px; font-size: 15px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
     .more:hover { color: var(--accent); }
 
+    /* ─── PLAYBOOK ─── */
+    .pb-text { font-size: 19px; color: var(--text-soft); max-width: 640px; }
+    .pb-steps {
+      display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 28px 0 32px;
+      border-top: 1px solid var(--line-strong); margin-top: 28px;
+    }
+    .pb-steps li { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--chip); font-size: 14px; }
+    .pb-steps li span { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-right: 6px; }
+
     /* ─── WRITING ─── */
     #articles-list { display: flex; flex-direction: column; }
     .article {
@@ -375,7 +385,8 @@
         <a href="#work">Work</a>
         <a href="#experience">Experience</a>
         <a href="#writing">Writing</a>
-        <a href="#contact" class="btn btn-dark">Contact</a>
+        <a href="playbook.html">Playbook</a>
+        <a href="https://www.linkedin.com/in/rsfagundes/" class="btn btn-dark" target="_blank" rel="noopener">Contact</a>
       </nav>
     </div>
   </header>
@@ -401,7 +412,7 @@
         <p class="headline">I help leaders see where growth <em>really</em> comes from.</p>
         <p class="lead">15+ years turning marketing data into decisions: incrementality, attribution and CRM, for Dell, Nestlé and now eduki.</p>
         <div class="cta-row">
-          <a class="btn btn-dark" href="#contact">Get in touch
+          <a class="btn btn-dark" href="https://www.linkedin.com/in/rsfagundes/" target="_blank" rel="noopener">Get in touch
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
           <a class="btn btn-line" href="assets/Rafael_Fagundes_CV.pdf" target="_blank" rel="noopener">View CV</a>
@@ -425,15 +436,15 @@
       <div class="cases">
         <article class="case fade-in">
           <span class="case-tag">eduki · Measurement</span>
-          <div><span class="case-num">20.5%</span><span class="case-metric">of new buyers in Germany truly come from Google PMax</span></div>
+          <div><span class="case-num">20.5%</span><span class="case-metric">of new customers in Germany truly come from Google PMax</span></div>
           <div>
             <h3>eduki&#39;s first geo test</h3>
-            <p>We did not know how many new buyers Google PMax really brought. I ran eduki&#39;s first geo test, pausing PMax in 4 of 16 regions (98.3% confidence). Now we know its true value.</p>
+            <p>We did not know how many new customers Google PMax really brought. I ran eduki&#39;s first geo test, pausing PMax in 4 of 16 regions (98.3% confidence). Now we know its true value.</p>
           </div>
         </article>
         <article class="case fade-in">
           <span class="case-tag">eduki · Measurement</span>
-          <div><span class="case-num">1.9x</span><span class="case-metric">more new buyers from paid channels than attribution showed, at most</span></div>
+          <div><span class="case-num">1.9x</span><span class="case-metric">more new customers from paid channels than attribution showed, at most</span></div>
           <div>
             <h3>Three methods, one answer</h3>
             <p>Attribution alone made paid channels look weaker than they were. I set up measurement triangulation: attribution for daily numbers, geo tests and MMM to calibrate them. Now each channel&#39;s budget follows its real impact.</p>
@@ -441,10 +452,10 @@
         </article>
         <article class="case fade-in">
           <span class="case-tag">eduki · Growth</span>
-          <div><span class="case-num">3</span><span class="case-metric">buyer types tracked every day: new, retained and reactivated</span></div>
+          <div><span class="case-num">3</span><span class="case-metric">customer types tracked every day: new, retained and reactivated</span></div>
           <div>
-            <h3>A new growth goal, by buyer type</h3>
-            <p>eduki only tracked new buyers. I built the first view of growth by buyer type, and it showed most growth came from existing customers. The goal changed: we now track new, retained and reactivated buyers every day against a channel forecast, with AOV and purchase frequency as guardrails.</p>
+            <h3>A new growth goal, by customer type</h3>
+            <p>eduki only tracked new customers. I built the first view of growth by customer type, and it showed most growth came from existing customers. The goal changed: we now track new, retained and reactivated customers every day against a channel forecast, with order value and purchase frequency as guardrails.</p>
           </div>
         </article>
         <article class="case fade-in">
@@ -452,7 +463,7 @@
           <div><span class="case-num">+145.7%</span><span class="case-metric">ROAS on all PMax campaigns in DACH</span></div>
           <div>
             <h3>A profit bar for every campaign</h3>
-            <p>I set a 24-month CM1 payback limit, so each campaign has a clear profit target. I tested target ROAS on one German campaign: cost per new buyer fell by more than half (-53.1%). Then we moved all campaigns, and ROAS more than doubled.</p>
+            <p>I set a 24-month payback limit on contribution margin, so each campaign has a clear profit target. I tested target ROAS on one German campaign: cost per new customer fell by more than half (-53.1%). Then we moved all campaigns, and ROAS more than doubled.</p>
           </div>
         </article>
         <article class="case fade-in">
@@ -465,10 +476,10 @@
         </article>
         <article class="case fade-in">
           <span class="case-tag">Dell · B2B LATAM</span>
-          <div><span class="case-num">+1,760%</span><span class="case-metric">paid social pipeline YoY</span></div>
+          <div><span class="case-num">+196%</span><span class="case-metric">Sales Ready Leads from paid social, YoY</span></div>
           <div>
             <h3>Account-based marketing with 6sense</h3>
-            <p>LinkedIn matched only 65% of our accounts. I set up real-time 6sense audiences: match 90%+, paid social Sales Ready Leads +196%. Won Dell&#39;s Game Changer award, and other regions adopted the model.</p>
+            <p>LinkedIn matched only 65% of our accounts. I set up real-time 6sense audiences: match rate went to 90%+. Won Dell&#39;s Game Changer award, and other regions adopted the model.</p>
           </div>
         </article>
       </div>
@@ -491,7 +502,7 @@
           <li>A/B testing</li>
           <li>CRM · CDP</li>
           <li>GA4</li>
-          <li>Looker Studio · Power BI · Tableau</li>
+          <li>Looker Studio · Power BI</li>
         </ul>
         <a class="more" href="assets/Rafael_Fagundes_CV.pdf" target="_blank" rel="noopener">View full CV (PDF) →</a>
       </div>
@@ -517,6 +528,23 @@
         <!-- MEDIUM:END -->
       </div>
       <a class="more" href="https://rsfagundes.medium.com/" target="_blank" rel="noopener">All articles on Medium →</a>
+      </div>
+    </section>
+
+    <section id="playbook" class="block split">
+      <h2 class="h2">Playbook</h2>
+      <div class="fade-in">
+        <p class="pb-text">My playbook is the framework I bring to every company: first, I make the numbers reliable so people can trust them. Then I use experiments to prove what actually works. Finally, I translate those insights into budget allocation rules that help leadership make better decisions.</p>
+        <ul class="pb-steps" aria-label="The five processes">
+          <li><span>01</span>Understand</li>
+          <li><span>02</span>Fix the numbers</li>
+          <li><span>03</span>Diagnose</li>
+          <li><span>04</span>Prove what works</li>
+          <li><span>05</span>Decide</li>
+        </ul>
+        <a class="btn btn-dark" href="playbook.html">Read the playbook
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
       </div>
     </section>
 

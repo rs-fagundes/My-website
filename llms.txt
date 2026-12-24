@@ -1,0 +1,29 @@
+# Rafael Fagundes
+
+> Senior Data Analyst, Marketing Measurement, based in Madrid. 15+ years in data and marketing analytics at Dell, Nestlé and eduki. I help leaders see where growth really comes from: incrementality tests, attribution, marketing mix modeling (MMM) and budget rules, with Python and SQL.
+
+## Main pages
+
+- [Home](https://www.rsfagundes.com/): selected work, experience, writing and contact.
+- [Marketing Measurement Playbook](https://www.rsfagundes.com/playbook.html): the framework I bring to every company, in five steps: understand the decision, fix the numbers, diagnose changes, prove what works with triangulation (attribution, incrementality tests and MMM), and decide on budget with the CAC ladder (attributed, incremental and marginal CAC).
+
+## Topics
+
+- Marketing measurement and measurement triangulation
+- Incrementality testing: geo tests, lift tests, power analysis, MDE, placebo tests
+- Marketing mix modeling (Google Meridian), calibrated with tests
+- Attribution and data quality
+- Growth models, unit economics and payback-based budget rules
+- CRM, first-party data and personalization
+
+## Profiles
+
+- [LinkedIn](https://www.linkedin.com/in/rsfagundes/)
+- [GitHub](https://github.com/rs-fagundes)
+- [Medium](https://rsfagundes.medium.com/)
+- [Credly](https://www.credly.com/users/rsfagundes/badges)
+
+## Notes
+
+- Examples on the site are real. Numbers are relative, for confidentiality.
+- Contact: LinkedIn.
