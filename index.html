@@ -358,8 +358,12 @@
       .contact-side { align-items: flex-start; text-align: left; }
     }
     @media (max-width: 640px) {
-      .topnav a:not(.btn) { display: none; }
-      .topnav { gap: 12px; }
+      .topbar-inner { height: auto; flex-wrap: wrap; row-gap: 6px; padding-top: 12px; padding-bottom: 10px; }
+      .topbar-inner::after { content: ''; order: 2; flex-basis: 100%; }
+      .topnav { display: contents; }
+      .brand { order: 0; }
+      .topnav .btn { order: 1; height: 38px; padding: 0 16px; font-size: 14px; }
+      .topnav a:not(.btn) { order: 3; font-size: 14px; margin-right: 18px; }
       .hero { padding: 48px 0 56px; gap: 40px; }
       .hero-photo { order: -1; max-width: 160px; border-radius: 16px; }
       .stats { grid-template-columns: 1fr; gap: 20px; }
