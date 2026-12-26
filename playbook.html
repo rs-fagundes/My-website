@@ -302,12 +302,10 @@
     .subnav a span { font-family: var(--mono); font-size: 12px; margin-right: 6px; }
     .subnav a:hover, .subnav a.active { color: var(--accent); }
     section.process { scroll-margin-top: 130px; }
-    .to-map { position: fixed; right: 18px; bottom: 18px; z-index: 45; width: 46px; height: 46px; border-radius: 999px; background: var(--text); color: var(--bg); display: none; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0,0,0,.18); opacity: 0; transition: opacity .25s ease; }
-    .to-map.show { opacity: 1; }
     @media (max-width: 640px) {
-      .subnav { display: none; }
-      .to-map { display: flex; }
-      section.process { scroll-margin-top: 84px; }
+      .subnav-inner { gap: 22px; overflow-x: auto; scrollbar-width: none; padding: 0 20px; }
+      .subnav-inner::-webkit-scrollbar { display: none; }
+      .subnav a:last-child { padding-right: 20px; }
     }
 
     /* SEPARATOR BETWEEN PROCESSES */
@@ -381,9 +379,6 @@
       <a href="#decide"><span>05</span>Decide</a>
     </div>
   </nav>
-  <a class="to-map" href="#map" aria-label="Back to the five processes">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
-  </a>
 
   <main id="main" class="wrap">
 
@@ -754,23 +749,27 @@
     }, { threshold: 0.08 });
     document.querySelectorAll('.fade-in').forEach(el => fadeObserver.observe(el));
 
-    /* STICKY PROCESS NAV + BACK TO MAP */
+    /* STICKY PROCESS NAV */
     const map = document.getElementById('map');
     const subnav = document.querySelector('.subnav');
-    const toMap = document.querySelector('.to-map');
     new IntersectionObserver(([e]) => {
       const past = !e.isIntersecting && e.boundingClientRect.top < 0;
       subnav.classList.toggle('show', past);
-      toMap.classList.toggle('show', past);
     }).observe(map);
     const links = [...subnav.querySelectorAll('a')];
     const ids = links.map(a => a.getAttribute('href').slice(1));
+    let lastActive;
     const setActive = () => {
       let current = null;
       ids.forEach(id => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < 160) current = id; });
       const end = document.getElementById('first-90-days');
       if (end && end.getBoundingClientRect().top < 160) current = null;
       links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+      if (current !== lastActive) {
+        lastActive = current;
+        const a = links.find(l => l.getAttribute('href') === '#' + current);
+        if (a) a.parentElement.scrollTo({ left: a.offsetLeft - 20, behavior: 'smooth' });
+      }
     };
     window.addEventListener('scroll', setActive, { passive: true });
     setActive();
