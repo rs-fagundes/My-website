@@ -329,6 +329,7 @@
     .sat .pt { fill: var(--accent); }
     .sat .lbl { font-family: var(--mono); font-size: 12px; fill: var(--accent); letter-spacing: .04em; }
     @media (max-width: 640px) { .sat .note { display: none; } .sat .ax, .sat .lbl { font-size: 20px; } }
+    .phase { font-family: var(--mono); font-size: 12px; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; margin: 22px 0 8px; }
   </style>
 </head>
 <body>
@@ -515,6 +516,9 @@
           <tbody>
             <tr><td>The platform can split users (for example Meta)</td><td>Lift test</td><td>Faster and cheaper than a geo test</td></tr>
             <tr><td>It cannot split users (Google PMax, TV, outdoor, offline)</td><td>Geo test</td><td>Regions become the test and control groups</td></tr>
+            <tr><td>The question is "what if we spend more?"</td><td>Heavy-up geo test</td><td>Measures the cost of the next customer directly</td></tr>
+            <tr><td>Few regions, or regions that differ a lot</td><td>Synthetic control</td><td>Builds a weighted twin of the test regions</td></tr>
+            <tr><td>CRM, emails and retargeting</td><td>Always-on holdout</td><td>A small fixed group never gets the message, so the effect is measured all the time</td></tr>
             <tr><td>Small campaigns (for example retargeting)</td><td>Test the whole channel first</td><td>More volume, faster answer; go deeper if power allows</td></tr>
             <tr><td>Many channels, enough spend and spend changes over time</td><td>MMM, calibrated with tests</td><td>Shows how to split the budget and where saturation starts</td></tr>
             <tr><td>Few channels, most budget in one</td><td>Attribution plus tests; MMM can wait</td><td>Good enough is good enough</td></tr>
@@ -525,7 +529,12 @@
       <div class="p-body">
         <div class="fade-in">
           <span class="label">My test checklist</span>
-          <ol class="todo"><li><strong>Agree before the test:</strong> the main KPI, the guardrails, the length, and the result that would change the decision.</li><li>Measure the noise with placebo tests on past periods.</li><li>Check the MDE (minimum detectable effect) and compare it with the expected effect.</li><li>Count the cost: customers lost while ads are paused. Avoid budget leaking into control regions.</li><li>Decide: run, redesign or cancel.</li><li>Read with two checks: before, the MDE; after, the confidence level and the range.</li><li><strong>Tests expire:</strong> a result holds for one campaign, season and spend level. Re-test when one of them changes.</li></ol>
+          <p class="phase">Before</p>
+          <ol class="todo"><li><strong>Agree before the test:</strong> the main KPI, the guardrails, the length, and the result that would change the decision.</li><li><strong>Build matched groups:</strong> same trend before the test, no shared borders, chosen by an algorithm, not by hand.</li><li>Measure the noise with placebo tests on past periods, and check that the MDE (minimum detectable effect) is below the expected effect.</li><li>Count the cost: customers lost while ads are paused. Then decide: run, redesign or cancel.</li></ol>
+          <p class="phase">During</p>
+          <ol class="todo" style="counter-reset: none"><li>Freeze other changes, and check spend daily: zero in paused regions, the planned level in control.</li><li>Do not stop early because the result looks good.</li></ol>
+          <p class="phase">After</p>
+          <ol class="todo" style="counter-reset: none"><li>Read with two checks: before, the MDE; after, the confidence level and the range.</li><li>Feed the result back: a factor for attribution, a prior for the MMM.</li><li><strong>Tests expire:</strong> a result holds for one campaign, season and spend level. Re-test when one of them changes.</li></ol>
           <div class="tool" style="margin-top:28px">
             <span class="label">Key tool</span>
             <h4 class="tool-name">When volume is low</h4>
