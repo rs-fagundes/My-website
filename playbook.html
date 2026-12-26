@@ -317,7 +317,7 @@
     .byline a { color: var(--accent); }
     /* SATURATION CURVE */
     .sat { margin: 4px 0 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 8px 4px; }
-    .sat svg { width: 100%; height: auto; display: block; }
+    .sat svg { width: 100%; max-width: 580px; height: auto; display: block; margin: 0 auto; }
     .sat .axis { stroke: var(--text-faint); stroke-width: 1; }
     .sat .ax, .sat .note { font-family: var(--sans); font-size: 12px; fill: var(--text-faint); }
     .sat .zone { fill: var(--line); opacity: .45; }
@@ -360,6 +360,8 @@
     .low-grid p { font-size: 14px; color: var(--text-soft); line-height: 1.45; }
     .low-grid p strong { color: var(--text); }
     @media (max-width: 900px) { .low-grid { grid-template-columns: 1fr; gap: 8px; } }
+    .formula { font-family: var(--mono); font-size: 15px; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; }
+    .formula b { color: var(--accent); font-weight: 600; }
     /* Examples: one box per step */
     .examples { margin-top: 32px; }
     .ex-box { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 0 32px; }
@@ -433,6 +435,7 @@
             <h4 class="tool-name">Frame memo</h4>
             <p>One page, written before any analysis: <strong>the decision</strong> we need to make, <strong>the KPI</strong> that decides it, <strong>the limits</strong> (budget, time, risk), and <strong>the result that would change the decision</strong>.</p>
             <h4 class="tool-name tool-sub">Where are we?</h4>
+            <p>Then I check how mature the measurement is. The level tells us if the data can answer the decision today, or what to build first.</p>
             <table class="methods">
             <thead><tr><th>Level</th><th>What the company has</th><th>Next step</th></tr></thead>
             <tbody>
@@ -475,18 +478,18 @@
             <span class="label">Key tool</span>
             <div class="tool">
             <h4 class="tool-name">Does the problem change the answer?</h4>
-            <p>Data is never perfect. For each problem I write what I did and whether it changes the answer.</p>
+            <p>Data is never perfect. For each problem I write how I handle it, and if it changes the answer.</p>
             <table class="methods">
-              <thead><tr><th>Problem</th><th>What I do</th><th>Changes the answer?</th></tr></thead>
+              <thead><tr><th>Problem</th><th>How I handle it</th><th>Changes the answer?</th></tr></thead>
               <tbody>
-                <tr><td>Cookie consent and ad blockers hide users</td><td>Compare tracked totals with backend totals and size the gap</td><td>Changes the size, rarely the ranking</td></tr>
-                <tr><td>Missing or inconsistent campaign tags</td><td>One naming rule for all teams, referrer as backup</td><td>Usually no</td></tr>
-                <tr><td>Conversions counted twice or missed</td><td>Reconcile with backend sales or subscriptions</td><td>Can, fix it first</td></tr>
-                <tr><td>Every ad platform claims the same sale</td><td>Never add up platform numbers, use one source</td><td>Yes</td></tr>
-                <tr><td>Tracking changed mid-period</td><td>Log it in the changelog and state the limit</td><td>A limit</td></tr>
+                <tr><td>Every ad platform claims the same sale</td><td>Never add up platform numbers, use one source</td><td>Yes, always</td></tr>
+                <tr><td>Conversions counted twice or missed</td><td>Reconcile with backend sales or subscriptions</td><td>Often: fix it first</td></tr>
+                <tr><td>Missing or inconsistent campaign tags</td><td>One naming rule for all teams, referrer as backup</td><td>Often: it moves customers between channels</td></tr>
+                <tr><td>Cookie consent and ad blockers hide users</td><td>Compare tracked totals with backend totals, size the gap</td><td>The size, rarely the ranking</td></tr>
+                <tr><td>Tracking changed mid-period</td><td>Log it in the changelog, state the limit</td><td>Only for that period</td></tr>
               </tbody>
             </table>
-            <p>Last check: the final totals must match the raw tables.</p>
+            <p><strong>Last check:</strong> the final totals must match the raw tables.</p>
           </div>
           </div>
         </div>
@@ -518,8 +521,17 @@
         <div class="right-col fade-in">
           <div>
             <span class="label">Key tool</span>
-            <div class="tool">
-            <h4 class="tool-name">Two rules for messy signals</h4>
+            <div class="tool sys">
+            <h4 class="tool-name">Split the change before explaining it</h4>
+            <p class="formula">Result = <b>Volume</b> × <b>Rate</b></p>
+            <p>For example: customers = visits × purchases per visit · subscriptions = trials × trials that pay · revenue = orders × order value.</p>
+            <p>Then I split each part by channel, market, page type and device. Is the change volume, rate or mix?</p>
+            <div class="sys-roles">
+              <div class="sys-card"><span>Volume</span><b>Less volume</b><p>Fewer visits, trials or leads. Look at traffic sources, SEO and spend.</p></div>
+              <div class="sys-card"><span>Rate</span><b>Lower rate</b><p>Fewer of them become the result. Look at pages, price, product and tracking.</p></div>
+              <div class="sys-card"><span>Mix</span><b>The share moved</b><p>More traffic from a weaker market, channel or segment. Nothing broke, the mix changed.</p></div>
+            </div>
+            <p class="sys-h">Red flags</p>
             <p><strong>Direct mirrors the others:</strong> if "direct" grows while other channels fall by the same amount, it is almost always a tracking problem.</p>
             <p><strong>Sources disagree, use a range:</strong> when tracked data and a "How did you hear about us?" survey give different shares (for example, for AI search), I report a minimum and a maximum, not one number.</p>
           </div>
@@ -704,8 +716,8 @@
                 <line class="drop" x1="300" y1="72" x2="300" y2="225"/>
                 <circle class="pt" cx="300" cy="72" r="6"/>
                 <text class="lbl" x="300" y="246" text-anchor="middle">Invest up to here</text>
-                <text class="note" x="70" y="200">Each euro still brings</text>
-                <text class="note" x="70" y="216">customers below the limit</text>
+                <text class="note" x="100" y="200">Each euro still brings</text>
+                <text class="note" x="100" y="216">customers below the limit</text>
                 <text class="note" x="318" y="200">The next customer costs</text>
                 <text class="note" x="318" y="216">more than the payback limit</text>
               </svg>
