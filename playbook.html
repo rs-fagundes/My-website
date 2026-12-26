@@ -346,6 +346,14 @@
     .do-cards b { font-size: 15px; font-weight: 600; color: var(--text); }
     .do-cards span { font-size: 14px; color: var(--text-soft); line-height: 1.45; }
     ol.do-cards li b::before { counter-increment: d; content: counter(d); font-family: var(--mono); font-size: 12px; color: var(--accent); margin-right: 8px; }
+    /* Examples: one box per step */
+    .examples { margin-top: 32px; }
+    .ex-box { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 0 32px; }
+    .ex-box .ex { background: none; border: 0; border-radius: 0; padding: 28px 0; gap: 16px; }
+    .ex-box .ex + .ex { border-top: 1px solid var(--line); }
+    .ex-box .ex h3 { margin-top: 0; font-size: 19px; }
+    .ex-box .ex-num { font-size: 40px; }
+    @media (max-width: 760px) { .ex-box { padding: 0 20px; } .ex-box .ex { padding: 22px 0; } .ex-box .ex-num { font-size: 36px; } }
   </style>
 </head>
 <body>
@@ -423,9 +431,14 @@
             <h4 class="tool-name">Frame memo</h4>
             <p>One page, written before any analysis: <strong>the decision</strong> we need to make, <strong>the KPI</strong> that decides it, <strong>the limits</strong> (budget, time, risk), and <strong>the result that would change the decision</strong>.</p>
           </div>
+        </div>
+      </div>
+      <div class="examples fade-in">
+        <span class="label">Example</span>
+        <div class="ex-box">
           <article class="ex">
             <div class="ex-top">
-              <div><span class="ex-tag">Example</span><h3>Two systems, two answers</h3></div>
+              <div><h3>Two systems, two answers</h3></div>
               
             </div>
             <dl class="car"><dt>Problem</dt><dd>I was the first marketing data analyst. There was an inherited backlog of 100+ tickets, and two systems that showed different revenue.</dd><dt>What I did</dt><dd>I interviewed each team, compared the systems, and set up one request process: every request needs a business question and a decision behind it.</dd><dt>Result</dt><dd><strong>One agreed definition of revenue</strong>, and a roadmap of tests built from the teams' questions, agreed with the CMO.</dd><dt>What changed</dt><dd>Work was prioritised by business impact, not by who asked first.</dd></dl>
@@ -461,9 +474,14 @@
             </table>
             <p>Last check: the final totals must match the raw tables.</p>
           </div>
+        </div>
+      </div>
+      <div class="examples fade-in">
+        <span class="label">Example</span>
+        <div class="ex-box">
           <article class="ex">
             <div class="ex-top">
-              <div><span class="ex-tag">Example</span><h3>Customers in the wrong channel</h3></div>
+              <div><h3>Customers in the wrong channel</h3></div>
               <div class="ex-num">1000s<small>of new customers a year in the wrong channel or none</small></div>
             </div>
             <dl class="car"><dt>Problem</dt><dd>The channel rules had not been checked for years.</dd><dt>What I did</dt><dd>I audited 12 months of first purchases against the rules.</dd><dt>Result</dt><dd><strong>Thousands of new customers a year</strong> were in the wrong channel or in no channel. One cause: the app did not keep campaign tags, so app traffic showed up as "direct".</dd><dt>What changed</dt><dd>A fix for the rules, and about 27 documented marketing tables that everyone uses.</dd></dl>
@@ -489,9 +507,14 @@
             <p><strong>Direct mirrors the others:</strong> if "direct" grows while other channels fall by the same amount, it is almost always a tracking problem.</p>
             <p><strong>Sources disagree, use a range:</strong> when tracked data and a "How did you hear about us?" survey give different shares (for example, for AI search), I report a minimum and a maximum, not one number.</p>
           </div>
+        </div>
+      </div>
+      <div class="examples fade-in">
+        <span class="label">Example</span>
+        <div class="ex-box">
           <article class="ex">
             <div class="ex-top">
-              <div><span class="ex-tag">Example</span><h3>Organic acquisition dropped</h3></div>
+              <div><h3>Organic acquisition dropped</h3></div>
               <div class="ex-num">-43.0%<small>first purchases per organic session</small></div>
             </div>
             <dl class="car"><dt>Problem</dt><dd>New buyers from organic search fell over a few months.</dd><dt>What I did</dt><dd>I checked tracking first, then the funnel by page type.</dd><dt>Result</dt><dd>First purchases per organic session fell <strong>-43.0%</strong>. Some pages were still indexed but no longer ranked as before.</dd><dt>What changed</dt><dd>The SEO team got a clear list of pages and causes to fix, instead of a general alarm.</dd></dl>
@@ -579,7 +602,9 @@
           <ol class="todo" style="counter-reset: none"><li>Freeze other changes, and check spend daily: zero in paused regions, the planned level in control.</li><li>Do not stop early because the result looks good.</li><li>Declare a washout period after the test and leave it out of the reading: the effect of TV and other slow channels lasts after the ads stop.</li></ol>
           <p class="phase">After</p>
           <ol class="todo" style="counter-reset: none"><li>Read with two checks: before, the MDE; after, the confidence level and the range.</li><li>Feed the result back: a factor for attribution, a prior for the MMM.</li><li><strong>Tests expire:</strong> re-test when spend, strategy or season changes, or when the MMM and attribution drift apart; otherwise every 6 to 12 months. Choose what to test next by money at stake and uncertainty.</li></ol>
-          <div class="tool" style="margin-top:28px">
+        </div>
+        <div class="right-col fade-in">
+          <div class="tool">
             <span class="label">Key tool</span>
             <h4 class="tool-name">When volume is low</h4>
             <p><strong>1. Use an earlier signal:</strong> a step before the sale (sign-ups, trials or leads), converted with the usual rate.</p>
@@ -588,26 +613,31 @@
             <p><strong>4. Don't test:</strong> use other evidence and say how sure we are.</p>
           </div>
         </div>
-        <div class="right-col fade-in">
+      </div>
+      <div class="examples fade-in">
+        <span class="label">Examples</span>
+        <div class="ex-box">
           <article class="ex">
             <div class="ex-top">
-              <div><span class="ex-tag">Example A</span><h3>What Google PMax really brings</h3></div>
+              <div><h3>What Google PMax really brings</h3></div>
               <div class="ex-num">20.5%<small>of new customers were incremental, 98.3% confidence</small></div>
             </div>
             <dl class="car"><dt>Problem</dt><dd>Nobody knew if Google PMax brought new customers, or if they would come anyway.</dd><dt>What I did</dt><dd>A first single-region test was inconclusive, because it had too little power. We redesigned it with a measurement partner: PMax paused in 4 of 16 German regions for about two weeks. I built and validated the data panel (about two years of daily data by region), checked that spend in the test regions was zero, and checked the result against our own data.</dd><dt>Result</dt><dd><strong>20.5% of new customers were incremental</strong>, with 98.3% confidence. With my own method, the same design could detect drops above 17%, so the result is above the noise.</dd><dt>What changed</dt><dd>For the first time, leadership knew the real value of the channel. The result became the anchor for attribution and the MMM.</dd></dl>
           </article>
           <article class="ex">
             <div class="ex-top">
-              <div><span class="ex-tag">Example B</span><h3>The test I cancelled</h3></div>
+              <div><h3>The test I cancelled</h3></div>
               <div class="ex-num">26%<small>smallest drop the test could detect, vs ~20% expected</small></div>
             </div>
             <dl class="car"><dt>Problem</dt><dd>We wanted to repeat the test in Italy.</dd><dt>What I did</dt><dd>I designed it with Google's matched_markets library, and checked it with my own placebo tests and Meta's GeoLift.</dd><dt>Result</dt><dd>The test regions had very few new customers a day. The test could only detect drops <strong>above 26%</strong>, and we expected about 20%.</dd><dt>What changed</dt><dd>We cancelled the test, instead of losing customers for no answer.</dd></dl>
           </article>
-          <div class="ex-mini">
-            <span class="ex-tag">Example C</span>
-            <h3>Our model was right; the dashboard was not</h3>
-            <p>A Meta Conversion Lift test (28 days, 10% holdout, DACH and Italy) matched our attribution model: factor <strong>1.03 in DACH and 1.00 in Italy</strong>, with wide ranges. We kept planning Meta with our model, and found that the dashboard's channel split, not the model, was undercounting.</p>
-          </div>
+          <article class="ex">
+            <div class="ex-top">
+              <div><h3>Our model was right; the dashboard was not</h3></div>
+              <div class="ex-num">1.03<small>lift test vs our attribution model, DACH</small></div>
+            </div>
+            <dl class="car"><dt>Problem</dt><dd>We needed to know if our attribution model gave Meta the right credit.</dd><dt>What I did</dt><dd>A Meta Conversion Lift test: 28 days, 10% holdout, in DACH and Italy.</dd><dt>Result</dt><dd>The test matched our model: <strong>factor 1.03 in DACH and 1.00 in Italy</strong>, with wide ranges.</dd><dt>What changed</dt><dd>We kept planning Meta with our model, and found that the dashboard's channel split, not the model, was undercounting.</dd></dl>
+          </article>
         </div>
       </div>
     </section>
@@ -665,23 +695,28 @@
               </tbody>
             </table>
           </div>
+        </div>
+      </div>
+      <div class="examples fade-in">
+        <span class="label">Examples</span>
+        <div class="ex-box">
           <article class="ex">
             <div class="ex-top">
-              <div><span class="ex-tag">Example A</span><h3>A profit bar for every campaign</h3></div>
+              <div><h3>A profit bar for every campaign</h3></div>
               <div class="ex-num">+145.7%<small>ROAS on all PMax campaigns in DACH</small></div>
             </div>
             <dl class="car"><dt>Problem</dt><dd>PMax campaigns cost more than a new customer was worth.</dd><dt>What I did</dt><dd>I calculated a 24-month payback limit on contribution margin, by cohort. With the paid team, we moved all PMax campaigns from target CPA to target ROAS.</dd><dt>Result</dt><dd><strong>ROAS went up 145.7%</strong>, and cost per new customer moved within the approved limit.</dd><dt>What changed</dt><dd>Every campaign now has a profit bar to pass.</dd></dl>
           </article>
           <article class="ex">
             <div class="ex-top">
-              <div><span class="ex-tag">Example B</span><h3>A new growth goal, by customer type</h3></div>
+              <div><h3>A new growth goal, by customer type</h3></div>
               <div class="ex-num">96.7%<small>of revenue growth in Germany came from existing customers</small></div>
             </div>
             <dl class="car"><dt>Problem</dt><dd>The company only tracked new customers.</dd><dt>What I did</dt><dd>I built the growth model, with monthly active customers as the North Star and a KPI tree under it. It gave the first view of growth by customer type, with daily tables and a dashboard that replaced the monthly leadership decks.</dd><dt>Result</dt><dd><strong>96.7% of revenue growth in Germany</strong> came from existing customers.</dd><dt>What changed</dt><dd>The growth goal changed. New, retained and reactivated customers are now tracked every day against a channel forecast, with order value and purchase frequency as guardrails.</dd></dl>
           </article>
           <article class="ex">
             <div class="ex-top">
-              <div><span class="ex-tag">Example C</span><h3>An MMM anchored on tests</h3></div>
+              <div><h3>An MMM anchored on tests</h3></div>
               <div class="ex-num">2027<small>paid marketing budget supported by the MMM</small></div>
             </div>
             <dl class="car"><dt>Problem</dt><dd>Our first MMM gave brand search an unrealistic return, so nobody could use it for budget decisions.</dd><dt>What I did</dt><dd>I rebuilt it in-house with Google Meridian (Bayesian). I used the PMax geo test as a prior and organic demand as a control.</dd><dt>Result</dt><dd>Returns became realistic, and we got a <strong>saturation curve for PMax</strong>: the point where the next customer starts to cost more. It showed room for <strong>20% to 25% more PMax investment</strong>.</dd><dt>What changed</dt><dd>The model is in production and supports the 2027 paid marketing budget.</dd></dl>
