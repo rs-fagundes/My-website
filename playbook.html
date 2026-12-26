@@ -523,6 +523,7 @@
             <tr><td>Many channels, enough spend and spend changes over time</td><td>MMM, calibrated with tests</td><td>Shows how to split the budget and where saturation starts</td></tr>
             <tr><td>Few channels, most budget in one</td><td>Attribution plus tests; MMM can wait</td><td>Good enough is good enough</td></tr>
             <tr><td>Daily optimisation</td><td>Attribution, corrected with test factors</td><td>Fast and stable, with known limits</td></tr>
+            <tr><td>Campaign-level budget</td><td>Size from tests and the MMM, split within the channel by platform shares</td><td>The MMM cannot see campaigns; test campaign types separately when they over-claim differently</td></tr>
           </tbody>
         </table>
       </div>
@@ -530,7 +531,7 @@
         <div class="fade-in">
           <span class="label">My test checklist</span>
           <p class="phase">Before</p>
-          <ol class="todo"><li><strong>Agree before the test:</strong> the main KPI, the guardrails, the length, and the result that would change the decision.</li><li><strong>Build matched groups:</strong> same trend before the test, no shared borders, chosen by an algorithm, not by hand. Check three risks: a test region unlike any control, too few control regions, too short a history.</li><li>Measure the noise with placebo tests on past periods, and check that the MDE (minimum detectable effect) is below the expected effect.</li><li>Count the cost: customers lost while ads are paused. Then decide: run, redesign or cancel.</li></ol>
+          <ol class="todo"><li><strong>Agree before the test:</strong> the main KPI, the guardrails, the length, and the result that would change the decision.</li><li><strong>Build matched groups:</strong> same trend before the test, no shared borders, chosen by an algorithm (for example GeoLift, Google's matched markets or Meridian GeoX), not by hand. Check three risks: a test region unlike any control, too few control regions, too short a history.</li><li>Measure the noise with placebo tests on past periods, and check that the MDE (minimum detectable effect) is below the expected effect.</li><li>Count the cost: customers lost while ads are paused. Then decide: run, redesign or cancel.</li></ol>
           <p class="phase">During</p>
           <ol class="todo" style="counter-reset: none"><li>Freeze other changes, and check spend daily: zero in paused regions, the planned level in control.</li><li>Do not stop early because the result looks good.</li><li>Declare a washout period after the test and leave it out of the reading: the effect of TV and other slow channels lasts after the ads stop.</li></ol>
           <p class="phase">After</p>
