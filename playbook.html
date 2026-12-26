@@ -330,6 +330,17 @@
     .sat .lbl { font-family: var(--mono); font-size: 12px; fill: var(--accent); letter-spacing: .04em; }
     @media (max-width: 640px) { .sat .note { display: none; } .sat .ax, .sat .lbl { font-size: 20px; } }
     .phase { font-family: var(--mono); font-size: 12px; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; margin: 22px 0 8px; }
+    .sys .sys-h { font-weight: 600; color: var(--text); font-size: 15px; margin-top: 10px; }
+    .sys-roles, .sys-cadence { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+    .sys-paths { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+    .sys-card, .sys-path, .sys-cadence > div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 4px; }
+    .sys-card.main { border-color: var(--accent); }
+    .sys-card span, .sys-path span, .sys-cadence span { font-family: var(--mono); font-size: 12px; color: var(--accent); text-transform: uppercase; letter-spacing: .05em; }
+    .sys-path span { text-transform: none; letter-spacing: 0; color: var(--text-faint); font-family: inherit; font-size: 13px; }
+    .sys-card b, .sys-path b { font-size: 17px; color: var(--text); font-weight: 600; }
+    .sys-card p, .sys-path p, .sys-cadence p { font-size: 14px; color: var(--text-soft); }
+    .sys-note { font-size: 14px; color: var(--text-soft); font-style: italic; }
+    @media (max-width: 640px) { .sys-roles, .sys-cadence, .sys-paths { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -510,7 +521,31 @@
             <text class="t-sub" x="510" y="286" text-anchor="middle">budget split, saturation</text>
           </svg>
         </figure>
-        <p class="rule-line" style="margin:-16px auto 40px; max-width:620px; text-align:center">Rhythm: attribution updated monthly, MMM refreshed quarterly with 2 to 3 tests in flight, full rebuild once a year.</p>
+        <div class="tool sys" style="margin:0 0 48px">
+          <span class="label">Key tool</span>
+          <h4 class="tool-name">From tools to a measurement system</h4>
+
+          <p class="sys-h">1 · Each method has one job</p>
+          <div class="sys-roles">
+            <div class="sys-card"><span>MMM</span><b>Direction</b><p>All channels, offline too</p></div>
+            <div class="sys-card main"><span>Tests</span><b>Proof</b><p>What the ads really cause</p></div>
+            <div class="sys-card"><span>Attribution</span><b>Detail</b><p>Daily, by campaign</p></div>
+          </div>
+
+          <p class="sys-h">2 · Where to start depends on maturity</p>
+          <div class="sys-paths">
+            <div class="sys-path"><span>Many channels, offline media, 2+ years of data</span><b>Start with an MMM</b><p>See the whole picture, then choose what to test</p></div>
+            <div class="sys-path"><span>Few, mostly digital channels</span><b>Start with a test</b><p>Answer the biggest question, add an MMM later</p></div>
+          </div>
+          <p class="sys-note">Either way, it becomes the same loop.</p>
+
+          <p class="sys-h">3 · Cadence</p>
+          <div class="sys-cadence">
+            <div><span>Monthly</span><p>Update attribution</p></div>
+            <div><span>Quarterly</span><p>Refresh the MMM, 2 to 3 tests in flight</p></div>
+            <div><span>Yearly</span><p>Rebuild the model, test every major channel</p></div>
+          </div>
+        </div>
         <span class="label">Which method, when</span>
         <table class="methods">
           <thead><tr><th>Situation</th><th>What I use</th><th>Why</th></tr></thead>
