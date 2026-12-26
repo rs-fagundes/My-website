@@ -156,7 +156,7 @@
     .p-num { font-family: var(--mono); font-size: 13px; color: var(--accent); display: block; margin-bottom: 10px; }
     .h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 5vw, 56px); line-height: 1; }
     .p-goal { font-size: 19px; color: var(--text-soft); }
-    .p-body { display: grid; grid-template-columns: 1fr 2fr; gap: 24px; }
+    .p-body { display: flex; flex-direction: column; gap: 32px; }
     .label { font-family: var(--mono); font-size: 12px; color: var(--text-faint); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 14px; display: block; }
     .todo { list-style: none; display: flex; flex-direction: column; gap: 12px; }
     .todo li { padding-left: 22px; position: relative; font-size: 15px; color: var(--text-soft); }
@@ -287,7 +287,7 @@
     .rung h4 { font-size: 16px; font-weight: 600; }
     .rung p { font-size: 14px; color: var(--text-soft); }
     .rule-line { font-size: 15px; font-weight: 600; color: var(--text); }
-    .right-col { display: flex; flex-direction: column; gap: 20px; }
+    .right-col { display: flex; flex-direction: column; gap: 32px; }
     .ex-mini { padding: 22px 24px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
     .ex-mini h3 { font-size: 17px; font-weight: 600; margin: 4px 0 8px; }
     .ex-mini p { font-size: 15px; color: var(--text-soft); }
@@ -339,11 +339,20 @@
     .sys-card p, .sys-path p, .sys-cadence p { font-size: 14px; color: var(--text-soft); }
     .sys-note { font-size: 14px; color: var(--text-soft); font-style: italic; }
     @media (max-width: 640px) { .sys-roles, .sys-cadence, .sys-paths { grid-template-columns: 1fr; } }
-    .do-cards { list-style: none; display: flex; flex-direction: column; gap: 8px; counter-reset: d; }
+    .do-cards { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; counter-reset: d; }
     .do-cards li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; display: flex; flex-direction: column; gap: 2px; }
     .do-cards b { font-size: 15px; font-weight: 600; color: var(--text); }
     .do-cards span { font-size: 14px; color: var(--text-soft); line-height: 1.45; }
-    ol.do-cards li b::before { counter-increment: d; content: counter(d); font-family: var(--mono); font-size: 12px; color: var(--accent); margin-right: 8px; }
+    ol.do-cards li b::before { counter-increment: d; content: counter(d); font-family: var(--mono); font-size: 12px; color: var(--accent); display: block; margin-bottom: 6px; }
+    .tool-sub { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
+    .phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; counter-reset: s; }
+    .phases ol.todo { counter-reset: none; }
+    .phases .phase { margin-top: 0; }
+    @media (max-width: 900px) { .do-cards { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .do-cards, .phases { grid-template-columns: 1fr; } }
+    .note-box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px 28px; }
+    .note-box p { font-size: 15px; color: var(--text-soft); margin-top: 6px; }
+    .note-box p strong { color: var(--text); }
     /* Examples: one box per step */
     .examples { margin-top: 32px; }
     .ex-box { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 0 32px; }
@@ -408,9 +417,17 @@
       <div class="p-body">
         <div class="fade-in">
           <span class="label">What I do</span>
-          <ul class="do-cards"><li><b>Talk to every team</b><span>acquisition, CRM, SEO, finance, product, data</span></li><li><b>Map the funnel</b><span>from first visit to returning customer</span></li><li><b>Build a KPI tree</b><span>one North Star, one number per team</span></li><li><b>Audit the numbers</b><span>before trusting any report</span></li><li><b>Plan the tests</b><span>from the teams' questions, agreed with leadership</span></li><li><b>Check the incentives</b><span>agree the new metric before showing calibrated numbers</span></li></ul>
-          <span class="label" style="margin-top:32px">Where are we?</span>
-          <table class="methods">
+          <ol class="do-cards"><li><b>Talk to every team</b><span>acquisition, CRM, SEO, finance, product, data</span></li><li><b>Map the funnel</b><span>from first visit to returning customer</span></li><li><b>Build a KPI tree</b><span>one North Star, one number per team</span></li><li><b>Plan the tests</b><span>from the teams' questions, agreed with leadership</span></li><li><b>Check the incentives</b><span>agree the new metric before showing calibrated numbers</span></li></ol>
+        </div>
+        <div class="right-col fade-in">
+          <div class="tool">
+            <span class="label">Key tool</span>
+            <h4 class="tool-name">Frame memo</h4>
+            <p>One page, written before any analysis: <strong>the decision</strong> we need to make, <strong>the KPI</strong> that decides it, <strong>the limits</strong> (budget, time, risk), and <strong>the result that would change the decision</strong>.</p>
+          </div>
+          <div>
+            <span class="label">Where are we?</span>
+            <table class="methods">
             <thead><tr><th>Level</th><th>What the company has</th><th>Next step</th></tr></thead>
             <tbody>
               <tr><td>0. Platform numbers only</td><td>Each platform reports its own results</td><td>One source of truth and clear definitions</td></tr>
@@ -419,12 +436,6 @@
               <tr><td>3. MMM calibrated with tests</td><td>One model for the budget, re-tested over time</td><td>Plan with scenarios and marginal CAC</td></tr>
             </tbody>
           </table>
-        </div>
-        <div class="right-col fade-in">
-          <div class="tool">
-            <span class="label">Key tool</span>
-            <h4 class="tool-name">Frame memo</h4>
-            <p>One page, written before any analysis: <strong>the decision</strong> we need to make, <strong>the KPI</strong> that decides it, <strong>the limits</strong> (budget, time, risk), and <strong>the result that would change the decision</strong>.</p>
           </div>
         </div>
       </div>
@@ -450,7 +461,7 @@
       <div class="p-body">
         <div class="fade-in">
           <span class="label">What I do</span>
-          <ul class="do-cards"><li><b>One source of truth</b><span>spend, web events, CRM and sales in one model</span></li><li><b>Shared glossary</b><span>new customer, channel, CAC</span></li><li><b>Check the channel rules</b><span>a wrong rule moves customers between channels</span></li><li><b>Track the outcome that pays</b><span>send purchases to the ad platforms, not only signups</span></li><li><b>Log every change</b><span>plus self-serve dashboards with a "how to read" guide</span></li></ul>
+          <ol class="do-cards"><li><b>One source of truth</b><span>spend, web events, CRM and sales in one model</span></li><li><b>Shared glossary</b><span>new customer, channel, CAC</span></li><li><b>Check the channel rules</b><span>a wrong rule moves customers between channels</span></li><li><b>Track the outcome that pays</b><span>send purchases to the ad platforms, not only signups</span></li><li><b>Log every change</b><span>plus self-serve dashboards with a "how to read" guide</span></li></ol>
         </div>
         <div class="right-col fade-in">
           <div class="tool">
@@ -492,7 +503,7 @@
       </div>
       <div class="p-body">
         <div class="fade-in">
-          <span class="label">What I do, in this order</span>
+          <span class="label">What I do</span>
           <ol class="do-cards"><li><b>Tracking</b><span>tags, campaign parameters, consent, app traffic</span></li><li><b>Mix</b><span>did spend move to other campaigns or markets?</span></li><li><b>Season and calendar</b><span>holidays, promotions, peaks</span></li><li><b>Changelog</b><span>what changed that week?</span></li><li><b>A test</b><span>only if the cause is still unclear</span></li></ol>
         </div>
         <div class="right-col fade-in">
@@ -591,17 +602,18 @@
       <div class="p-body">
         <div class="fade-in">
           <span class="label">My test checklist</span>
-          <p class="phase">Before</p>
-          <ol class="todo"><li><strong>Agree before the test:</strong> the main KPI, the guardrails, the length, the result that would change the decision, and what being wrong would cost.</li><li><strong>Build matched groups:</strong> same trend before the test, no shared borders, chosen by an algorithm (for example GeoLift, Google's matched markets or Meridian GeoX), not by hand. Check three risks: a test region unlike any control, too few control regions, too short a history.</li><li>Measure the noise with placebo tests on past periods, and check that the MDE (minimum detectable effect) is below the expected effect.</li><li>Count the cost: customers lost while ads are paused. Then decide: run, redesign or cancel.</li></ol>
-          <p class="phase">During</p>
-          <ol class="todo" style="counter-reset: none"><li>Freeze other changes, and check spend daily: zero in paused regions, the planned level in control.</li><li>Do not stop early because the result looks good.</li><li>Declare a washout period after the test and leave it out of the reading: the effect of TV and other slow channels lasts after the ads stop.</li></ol>
-          <p class="phase">After</p>
-          <ol class="todo" style="counter-reset: none"><li>Read with two checks: before, the MDE; after, the confidence level and the range.</li><li>Feed the result back: a factor for attribution, a prior for the MMM.</li><li><strong>Tests expire:</strong> re-test when spend, strategy or season changes, or when the MMM and attribution drift apart; otherwise every 6 to 12 months. Choose what to test next by money at stake and uncertainty.</li></ol>
+          <div class="phases">
+            <div><p class="phase">Before</p>
+          <ol class="todo"><li><strong>Agree before the test:</strong> the main KPI, the guardrails, the length, the result that would change the decision, and what being wrong would cost.</li><li><strong>Build matched groups:</strong> same trend before the test, no shared borders, chosen by an algorithm (for example GeoLift, Google's matched markets or Meridian GeoX), not by hand. Check three risks: a test region unlike any control, too few control regions, too short a history.</li><li>Measure the noise with placebo tests on past periods, and check that the MDE (minimum detectable effect) is below the expected effect.</li><li>Count the cost: customers lost while ads are paused. Then decide: run, redesign or cancel.</li></ol></div>
+            <div><p class="phase">During</p>
+          <ol class="todo"><li>Freeze other changes, and check spend daily: zero in paused regions, the planned level in control.</li><li>Do not stop early because the result looks good.</li><li>Declare a washout period after the test and leave it out of the reading: the effect of TV and other slow channels lasts after the ads stop.</li></ol></div>
+            <div><p class="phase">After</p>
+          <ol class="todo"><li>Read with two checks: before, the MDE; after, the confidence level and the range.</li><li>Feed the result back: a factor for attribution, a prior for the MMM.</li><li><strong>Tests expire:</strong> re-test when spend, strategy or season changes, or when the MMM and attribution drift apart; otherwise every 6 to 12 months. Choose what to test next by money at stake and uncertainty.</li></ol></div>
+          </div>
         </div>
         <div class="right-col fade-in">
-          <div class="tool">
-            <span class="label">Key tool</span>
-            <h4 class="tool-name">When volume is low</h4>
+          <div class="note-box">
+            <span class="label">When volume is low</span>
             <p><strong>1. Use an earlier signal:</strong> a step before the sale (sign-ups, trials or leads), converted with the usual rate.</p>
             <p><strong>2. Run longer,</strong> if the business can wait.</p>
             <p><strong>3. Accept less confidence</strong> and decide on the range (see 05).</p>
@@ -645,12 +657,12 @@
       <div class="p-body">
         <div class="fade-in">
           <span class="label">What I do</span>
-          <ul class="do-cards"><li><b>Agree the max CAC</b><span>monthly revenue × margin × payback months; lower for high churn</span></li><li><b>Build a growth model</b><span>new, retained and reactivated customers, each with an owner</span></li><li><b>Track every day</b><span>against a forecast, with guardrails</span></li><li><b>Judge by the margin</b><span>marginal CAC and retention, not totals</span></li><li><b>Compare scenarios</b><span>in the MMM, before moving money</span></li></ul>
+          <ol class="do-cards"><li><b>Agree the max CAC</b><span>monthly revenue × margin × payback months; lower for high churn</span></li><li><b>Build a growth model</b><span>new, retained and reactivated customers, each with an owner</span></li><li><b>Track every day</b><span>against a forecast, with guardrails</span></li><li><b>Judge by the margin</b><span>marginal CAC and retention, not totals</span></li><li><b>Compare scenarios</b><span>in the MMM, before moving money</span></li></ol>
         </div>
         <div class="right-col fade-in">
           <div class="tool">
             <span class="label">Key tool</span>
-            <h4 class="tool-name">The CAC ladder</h4>
+            <h4 class="tool-name">The CAC ladder and the range</h4>
             <div class="ladder">
               <div class="rung"><span>Step 1</span><h4>Attributed CAC</h4><p>What did we pay per customer, by click? A first view, not the truth.</p></div>
               <div class="rung"><span>Step 2</span><h4>Incremental CAC</h4><p>What did we pay per customer the ads really brought? Needs a test.</p></div>
@@ -677,10 +689,7 @@
               </svg>
             </figure>
             <p class="rule-line">Invest until the next customer costs as much as the payback limit.</p>
-          </div>
-          <div class="tool">
-            <span class="label">Key tool</span>
-            <h4 class="tool-name">Decide on the range</h4>
+            <h4 class="tool-name tool-sub">Then decide on the range</h4>
             <table class="methods">
               <thead><tr><th>Incremental CAC vs maximum</th><th>What we do</th></tr></thead>
               <tbody>
