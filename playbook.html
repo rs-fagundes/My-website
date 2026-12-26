@@ -221,7 +221,12 @@
       .contact-side { justify-content: flex-start; }
     }
     @media (max-width: 640px) {
-      .topnav a:not(.btn) { display: none; }
+      .topbar-inner { height: auto; flex-wrap: wrap; row-gap: 6px; padding-top: 12px; padding-bottom: 10px; }
+      .topbar-inner::after { content: ''; order: 2; flex-basis: 100%; }
+      .topnav { display: contents; }
+      .brand { order: 0; }
+      .topnav .btn { order: 1; height: 38px; padding: 0 16px; font-size: 14px; }
+      .topnav a:not(.btn) { order: 3; font-size: 14px; margin-right: 18px; }
       .hero { padding: 56px 0 48px; }
       section.process { padding-top: 80px; }
       .ex { padding: 24px; }
@@ -303,6 +308,8 @@
     .subnav a:hover, .subnav a.active { color: var(--accent); }
     section.process { scroll-margin-top: 130px; }
     @media (max-width: 640px) {
+      .subnav { top: 95px; }
+      section.process { scroll-margin-top: 150px; }
       .subnav-inner { gap: 22px; overflow-x: auto; scrollbar-width: none; padding: 0 20px; }
       .subnav-inner::-webkit-scrollbar { display: none; }
       .subnav a:last-child { padding-right: 20px; }
