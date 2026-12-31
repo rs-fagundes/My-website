@@ -410,7 +410,7 @@
     <section class="hero">
       <div class="eyebrow">Playbook · Marketing science &amp; measurement</div>
       <h1 class="headline">From trust to <em>decisions.</em></h1>
-      <p class="lead">This is the framework I bring to every company: first, I make the numbers reliable so people can trust them. Then I use experiments to prove what actually works. Finally, I translate those insights into budget allocation rules that help leadership make better decisions.</p>
+      <p class="lead">This is the framework I bring to every company: first, I make the numbers reliable so people can trust them. Then I use experiments to prove what actually works. Finally, I turn what we learn into budget rules that help leaders make better decisions.</p>
       <p class="byline">By Rafael Fagundes, Senior Data Analyst, Marketing Measurement. <a href="index.html#work">See my work &rarr;</a></p>
     </section>
 
@@ -464,7 +464,7 @@
               <div><h3>Two systems, two answers</h3></div>
               
             </div>
-            <dl class="car"><dt>Problem</dt><dd>I was the first marketing data analyst. There was an inherited backlog of 100+ tickets, and two systems that showed different revenue.</dd><dt>What I did</dt><dd>I interviewed each team, compared the systems, and set up one request process: every request needs a business question and a decision behind it.</dd><dt>Result</dt><dd><strong>One agreed definition of revenue</strong>, and a roadmap of tests built from the teams' questions, agreed with the CMO.</dd><dt>What changed</dt><dd>Work was prioritised by business impact, not by who asked first.</dd></dl>
+            <dl class="car"><dt>Problem</dt><dd>I was the first marketing data analyst. There were 100+ old open tickets, and two systems that showed different revenue.</dd><dt>What I did</dt><dd>I interviewed each team, compared the systems, and set up one request process: every request needs a business question and a decision behind it.</dd><dt>Result</dt><dd><strong>One agreed definition of revenue</strong>, and a roadmap of tests built from the teams' questions, agreed with the CMO.</dd><dt>What changed</dt><dd>Work was prioritised by business impact, not by who asked first.</dd></dl>
           </article>
         </div>
       </div>
@@ -490,10 +490,10 @@
               <thead><tr><th>Problem</th><th>How I handle it</th><th>Changes the answer?</th></tr></thead>
               <tbody>
                 <tr><td>Every ad platform claims the same sale</td><td>Never add up platform numbers, use one source</td><td>Yes, always</td></tr>
-                <tr><td>Conversions counted twice or missed</td><td>Reconcile with backend sales or subscriptions</td><td>Often: fix it first</td></tr>
-                <tr><td>Missing or inconsistent campaign tags</td><td>One naming rule for all teams, referrer as backup</td><td>Often: it moves customers between channels</td></tr>
-                <tr><td>Cookie consent and ad blockers hide users</td><td>Compare tracked totals with backend totals, size the gap</td><td>The size, rarely the ranking</td></tr>
-                <tr><td>Tracking changed mid-period</td><td>Log it in the changelog, state the limit</td><td>Only for that period</td></tr>
+                <tr><td>Conversions counted twice or missed</td><td>Match them with real sales in the backend</td><td>Often: fix it first</td></tr>
+                <tr><td>Missing or inconsistent campaign tags</td><td>One naming rule for all teams; the referring site as backup</td><td>Often: it moves customers between channels</td></tr>
+                <tr><td>Cookie consent and ad blockers hide users</td><td>Compare tracked totals with backend totals, and measure the gap</td><td>The size, rarely the ranking</td></tr>
+                <tr><td>Tracking changed mid-period</td><td>Write it in the changelog and say what it limits</td><td>Only for that period</td></tr>
               </tbody>
             </table>
             <p><strong>Last check:</strong> the final totals must match the raw tables.</p>
@@ -509,7 +509,7 @@
               <div><h3>Customers in the wrong channel</h3></div>
               <div class="ex-num">7.2%<small>of new customers in a year had no channel</small></div>
             </div>
-            <dl class="car"><dt>Problem</dt><dd>The channel rules had not been checked for years.</dd><dt>What I did</dt><dd>I audited 12 months of first purchases against the rules.</dd><dt>Result</dt><dd><strong>7.2% of new customers in a year had no channel</strong>, and some others were in the wrong one. One cause: the app did not keep campaign tags, so app traffic showed up as "direct".</dd><dt>What changed</dt><dd>A fix for the rules, and about 27 documented marketing tables that everyone uses.</dd></dl>
+            <dl class="car"><dt>Problem</dt><dd>The channel rules had not been checked for years.</dd><dt>What I did</dt><dd>I checked 12 months of first purchases against the rules.</dd><dt>Result</dt><dd><strong>7.2% of new customers in a year had no channel</strong>, and some others were in the wrong one. One cause: the app did not keep campaign tags, so app traffic showed up as "direct".</dd><dt>What changed</dt><dd>A fix for the rules, and about 27 documented marketing tables that everyone uses.</dd></dl>
           </article>
         </div>
       </div>
@@ -553,7 +553,7 @@
               <div><h3>Organic acquisition dropped</h3></div>
               <div class="ex-num">-43.0%<small>first purchases per organic session</small></div>
             </div>
-            <dl class="car"><dt>Problem</dt><dd>New buyers from organic search fell over a few months.</dd><dt>What I did</dt><dd>I checked tracking first, then the funnel by page type.</dd><dt>Result</dt><dd>First purchases per organic session fell <strong>-43.0%</strong>. Some pages were still indexed but no longer ranked as before.</dd><dt>What changed</dt><dd>The SEO team got a clear list of pages and causes to fix, instead of a general alarm.</dd></dl>
+            <dl class="car"><dt>Problem</dt><dd>New buyers from organic search fell over a few months.</dd><dt>What I did</dt><dd>I checked tracking first, then the funnel by page type.</dd><dt>Result</dt><dd>First purchases per organic session fell <strong>-43.0%</strong>. Some pages were still on Google, but much lower in the results.</dd><dt>What changed</dt><dd>The SEO team got a clear list of pages and causes to fix, instead of a general alarm.</dd></dl>
           </article>
           <article class="ex">
             <div class="ex-top">
@@ -601,14 +601,14 @@
             <div><p class="phase">Before</p>
           <ol class="todo"><li><strong>Agree before the test:</strong> the main KPI, the guardrails, the length, the result that would change the decision, and what being wrong would cost.</li><li><strong>Build matched groups:</strong> same trend before the test, no shared borders, chosen by an algorithm (for example GeoLift, Google's matched markets or Meridian GeoX), not by hand. Check three risks: a test region unlike any control, too few control regions, too short a history.</li><li>Measure the noise with placebo tests on past periods, and check that the MDE (minimum detectable effect) is below the expected effect.</li><li>Count the cost: customers lost while ads are paused. Then decide: run, redesign or cancel.</li></ol></div>
             <div><p class="phase">During</p>
-          <ol class="todo"><li>Freeze other changes, and check spend daily: zero in paused regions, the planned level in control.</li><li>Do not stop early because the result looks good.</li><li>Declare a washout period after the test and leave it out of the reading: the effect of TV and other slow channels lasts after the ads stop.</li></ol></div>
+          <ol class="todo"><li>Freeze other changes, and check spend daily: zero in paused regions, the planned level in control.</li><li>Do not stop early because the result looks good.</li><li>Plan a washout period after the test, and leave those days out: the effect of TV and other slow channels lasts after the ads stop.</li></ol></div>
             <div><p class="phase">After</p>
-          <ol class="todo"><li>Read with two checks: before, the MDE; after, the confidence level and the range.</li><li>Feed the result back: a factor for attribution, a prior for the MMM.</li><li>Never use the same test to set up the MMM and to check it. A test that went into the model cannot prove the model is right.</li><li><strong>Tests expire:</strong> re-test when spend, strategy or season changes, or when the MMM and attribution drift apart; otherwise every 6 to 12 months. Choose what to test next by money at stake and uncertainty.</li></ol></div>
+          <ol class="todo"><li>Read with two checks: before, the MDE; after, the confidence level and the range.</li><li>Feed the result back: a factor for attribution, a prior for the MMM.</li><li>Never use the same test to set up the MMM and to check it. A test that went into the model cannot prove the model is right.</li><li><strong>Tests expire:</strong> re-test when spend, strategy or season changes, or when the MMM and attribution stop agreeing; otherwise every 6 to 12 months. Test next where the most money is at stake and we are least sure.</li></ol></div>
           </div>
           <div class="phase-low">
             <p class="phase">When volume is low</p>
             <div class="low-grid">
-              <p><strong>1. Use an earlier signal:</strong> a step before the sale (sign-ups, trials or leads), converted with the usual rate.</p>
+              <p><strong>1. Use an earlier signal:</strong> a step before the sale (sign-ups, trials or leads), then turn it into sales with the usual rate.</p>
               <p><strong>2. Run longer,</strong> if the business can wait.</p>
               <p><strong>3. Accept less confidence</strong> and decide on the range (see 05).</p>
               <p><strong>4. Don't test:</strong> use other evidence and say how sure we are.</p>
@@ -639,7 +639,7 @@
           <p class="sys-h">3 · Cadence</p>
           <div class="sys-cadence">
             <div><span>Monthly</span><p>Update attribution</p></div>
-            <div><span>Quarterly</span><p>Refresh the MMM, 2 to 3 tests in flight</p></div>
+            <div><span>Quarterly</span><p>Update the MMM, with 2 to 3 tests running</p></div>
             <div><span>Yearly</span><p>Rebuild the model, test every major channel</p></div>
           </div>
 
@@ -652,12 +652,12 @@
             <tr><td>The question is "what if we spend more?"</td><td>Heavy-up geo test</td><td>Measures the cost of the next customer directly</td></tr>
             <tr><td>Few regions, or regions that differ a lot</td><td>Synthetic control</td><td>Builds a weighted twin of the test regions</td></tr>
             <tr><td>CRM, emails and retargeting</td><td>Always-on holdout</td><td>A small fixed group never gets the message, so the effect is measured all the time</td></tr>
-            <tr><td>Small campaigns (for example retargeting)</td><td>Test the whole channel first</td><td>More volume, faster answer; go deeper if power allows</td></tr>
+            <tr><td>Small campaigns (for example retargeting)</td><td>Test the whole channel first</td><td>More volume and a faster answer. Go deeper later if the test is strong enough</td></tr>
             <tr><td>Many channels, enough spend and spend changes over time</td><td>MMM, calibrated with tests</td><td>Shows how to split the budget and where saturation starts</td></tr>
-            <tr><td>Few channels, most budget in one</td><td>Attribution plus tests; MMM can wait</td><td>Good enough is good enough</td></tr>
+            <tr><td>Few channels, most budget in one</td><td>Attribution plus tests; MMM can wait</td><td>Simple is enough here</td></tr>
             <tr><td>Brand or awareness campaigns</td><td>Brand lift survey or share of search</td><td>Their value comes later, so a short sales test shows too little</td></tr>
             <tr><td>Daily optimisation</td><td>Attribution, corrected with test factors</td><td>Fast and stable, with known limits</td></tr>
-            <tr><td>Campaign-level budget</td><td>Size from tests and the MMM, shape from platform shares</td><td>The size is causal, the shape is empirical; test campaign types separately when they over-claim differently</td></tr>
+            <tr><td>Campaign-level budget</td><td>Total from tests and the MMM, split by platform shares</td><td>Tests show how much the ads bring in total; the platform shows how to split it. If some campaign types over-claim more, test them on their own</td></tr>
           </tbody>
         </table>
           </div>
@@ -671,7 +671,7 @@
               <div><h3>What Google PMax really brings</h3></div>
               <div class="ex-num">20.5%<small>of new customers were incremental, 98.3% confidence</small></div>
             </div>
-            <dl class="car"><dt>Problem</dt><dd>Nobody knew if Google PMax brought new customers, or if they would come anyway.</dd><dt>What I did</dt><dd>A first single-region test was inconclusive, because it had too little power. We redesigned it with a measurement partner: PMax paused in 4 of 16 German regions for about two weeks. I built and validated the data panel (about two years of daily data by region), checked that spend in the test regions was zero, and checked the result against our own data.</dd><dt>Result</dt><dd><strong>20.5% of new customers were incremental</strong>, with 98.3% confidence. With my own method, the same design could detect drops above 17%, so the result is above the noise.</dd><dt>What changed</dt><dd>For the first time, leadership knew the real value of the channel. The result became the anchor for attribution and the MMM.</dd></dl>
+            <dl class="car"><dt>Problem</dt><dd>Nobody knew if Google PMax brought new customers, or if they would come anyway.</dd><dt>What I did</dt><dd>A first test in one region gave no clear answer, because it was too small. We redesigned it with a measurement partner: PMax paused in 4 of 16 German regions for about two weeks. I built and checked the data (about two years of daily data by region), checked that spend in the test regions was zero, and checked the result against our own data.</dd><dt>Result</dt><dd><strong>20.5% of new customers were incremental</strong>, with 98.3% confidence. With my own method, the same design could detect drops above 17%, so the result is above the noise.</dd><dt>What changed</dt><dd>For the first time, leadership knew the real value of the channel. The result became the reference for attribution and the MMM.</dd></dl>
           </article>
           <article class="ex">
             <div class="ex-top">
@@ -699,7 +699,7 @@
       <div class="p-body">
         <div class="fade-in">
           <span class="label">What I do</span>
-          <ol class="do-cards"><li><b>Agree the max CAC</b><span>monthly revenue × margin × payback months; lower for high churn</span></li><li><b>Build a growth model</b><span>new, retained and reactivated customers, each with an owner</span></li><li><b>Track every day</b><span>against a forecast, with guardrails</span></li><li><b>Judge by the margin</b><span>marginal CAC and retention, not totals</span></li><li><b>Compare scenarios</b><span>in the MMM, before moving money</span></li></ol>
+          <ol class="do-cards"><li><b>Agree the max CAC</b><span>monthly revenue × margin × payback months; lower it if many customers leave</span></li><li><b>Build a growth model</b><span>new, retained and reactivated customers, each with an owner</span></li><li><b>Track every day</b><span>against a forecast, with guardrails</span></li><li><b>Judge by the margin</b><span>marginal CAC and retention, not totals</span></li><li><b>Compare scenarios</b><span>in the MMM, before moving money</span></li></ol>
         </div>
         <div class="right-col fade-in">
           <div>
@@ -712,7 +712,7 @@
               <div class="rung"><span>Step 3</span><h4>Marginal CAC</h4><p>What will the next customer cost if we spend more? Needs the saturation curve.</p></div>
             </div>
             <p><strong>The same ladder works for ROAS:</strong> attributed, incremental and marginal ROAS. I use CAC when the goal is customers, and ROAS when the goal is revenue.</p>
-            <p>The saturation curve works at channel level (MMM, checked with tests at different spend levels). A first, cheap signal: if spend went up a lot and CAC did not move, the curve may already be flattening.</p>
+            <p>The saturation curve works at channel level (MMM, checked with tests at different spend levels). A first, cheap signal: if spend went up a lot and new customers did not grow, the curve may already be flat.</p>
             <figure class="sat" aria-label="Saturation curve: invest until the next customer costs as much as the payback limit">
               <svg viewBox="0 0 560 270" role="img">
                 <line class="axis" x1="50" y1="225" x2="540" y2="225"/>
@@ -753,14 +753,14 @@
               <div><h3>A profit bar for every campaign</h3></div>
               <div class="ex-num">+145.7%<small>ROAS on all PMax campaigns in DACH</small></div>
             </div>
-            <dl class="car"><dt>Problem</dt><dd>PMax campaigns cost more than a new customer was worth.</dd><dt>What I did</dt><dd>I calculated a 24-month payback limit on contribution margin, by cohort. With the paid team, we moved all PMax campaigns from target CPA to target ROAS.</dd><dt>Result</dt><dd><strong>ROAS went up 145.7%</strong>, and cost per new customer moved within the approved limit.</dd><dt>What changed</dt><dd>Every campaign now has a profit bar to pass.</dd></dl>
+            <dl class="car"><dt>Problem</dt><dd>PMax campaigns cost more than a new customer was worth.</dd><dt>What I did</dt><dd>I set a payback limit: a new customer must pay back their cost from margin within 24 months. With the paid team, we moved all PMax campaigns from target CPA to target ROAS.</dd><dt>Result</dt><dd><strong>ROAS went up 145.7%</strong>, and cost per new customer stayed within the approved limit.</dd><dt>What changed</dt><dd>Every campaign now has a profit bar to pass.</dd></dl>
           </article>
           <article class="ex">
             <div class="ex-top">
               <div><h3>A new growth goal, by customer type</h3></div>
               <div class="ex-num">96.7%<small>of revenue growth in Germany came from existing customers</small></div>
             </div>
-            <dl class="car"><dt>Problem</dt><dd>The company only tracked new customers.</dd><dt>What I did</dt><dd>I built the growth model, with monthly active customers as the North Star and a KPI tree under it. It gave the first view of growth by customer type, with daily tables and a dashboard that replaced the monthly leadership decks.</dd><dt>Result</dt><dd><strong>96.7% of revenue growth in Germany</strong> came from existing customers.</dd><dt>What changed</dt><dd>The growth goal changed. New, retained and reactivated customers are now tracked every day against a channel forecast, with order value and purchase frequency as guardrails.</dd></dl>
+            <dl class="car"><dt>Problem</dt><dd>The company only tracked new customers.</dd><dt>What I did</dt><dd>I built the growth model, with monthly active customers as the North Star and a KPI tree under it. It gave the first view of growth by customer type, with daily tables and a dashboard that replaced the monthly leadership decks.</dd><dt>Result</dt><dd><strong>96.7% of revenue growth in Germany</strong> came from existing customers.</dd><dt>What changed</dt><dd>The growth goal changed. New, retained and reactivated customers are now tracked every day against a channel forecast. We also watch order value and how often customers buy.</dd></dl>
           </article>
           <article class="ex">
             <div class="ex-top">
